@@ -33,26 +33,16 @@ export function AuthForm() {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: {
-            emailRedirectTo: window.location.origin,
-          },
         })
 
         console.log("Sign up response:", { data, error })
 
         if (error) throw error
 
-        if (data.user && !data.session) {
-          toast({
-            title: "Check your email",
-            description: "We sent you a confirmation link to complete your registration",
-          })
-        } else {
-          toast({
-            title: "Account created",
-            description: "Welcome! Your account has been created successfully.",
-          })
-        }
+        toast({
+          title: "Account created",
+          description: "Welcome! Your account has been created successfully.",
+        })
       } else {
         console.log("Signing in existing user...")
         const { data, error } = await supabase.auth.signInWithPassword({
